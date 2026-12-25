@@ -19,7 +19,8 @@ function build(d) {
 const LangContext = createContext(null)
 
 export function LangProvider({ children }) {
-  const initial = localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en')
+  const asked = new URLSearchParams(window.location.search).get('lang')
+  const initial = (['en', 'fr'].includes(asked) && asked) || localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en')
   const [lang, setLang] = useState(initial)
   useEffect(() => { localStorage.setItem('lang', lang); document.documentElement.lang = lang }, [lang])
   const t = useMemo(() => build(raw[lang]), [lang])
