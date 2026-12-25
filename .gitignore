@@ -1,0 +1,48 @@
+# Dependencies
+.env
+.env.local
+.env.production
+
+# Virtual environment
+.venv/
+venv/
+
+# Database
+instance/
+*.db
+
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+backend/build_secret.txt
+*.pem
+*.key
+secrets/
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Datasets downloaded by tools/train_sentiment.py
+.cache/
+
+# private notes
+LEARNING.md

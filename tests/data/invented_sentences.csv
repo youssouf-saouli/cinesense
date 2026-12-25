@@ -1,0 +1,45 @@
+language,negation,label,text
+en,1,negative,Not a great film.
+en,1,negative,I would not call this a good story.
+en,1,negative,The jokes were never funny.
+en,1,negative,It isn't worth the ticket.
+en,1,negative,I didn't enjoy a single scene.
+en,1,negative,There is nothing beautiful about this mess.
+en,1,negative,Nobody in this cast is convincing.
+en,1,negative,I can't recommend it to anyone.
+en,1,positive,"Not bad at all, I had a good time."
+en,1,positive,I was never bored for a second.
+en,1,positive,You won't regret watching this one.
+en,1,positive,"It is not a boring lecture, it is a lively portrait."
+en,1,positive,There isn't a weak performance in the whole film.
+en,1,positive,I didn't want it to end.
+en,0,positive,A tender story with a wonderful cast.
+en,0,positive,The final act gave me chills.
+en,0,positive,I laughed from start to finish.
+en,0,positive,Gorgeous images and a clever script.
+en,0,negative,Two hours of my life I will want back.
+en,0,negative,The plot collapses halfway through.
+en,0,negative,Flat dialogue and lazy editing.
+en,0,negative,I fell asleep before the end.
+fr,1,negative,Ce n'est pas un grand film.
+fr,1,negative,Je n'ai pas aimé cette histoire.
+fr,1,negative,Les blagues ne sont jamais drôles.
+fr,1,negative,Ça ne vaut pas le prix du billet.
+fr,1,negative,Rien n'est réussi dans ce scénario.
+fr,1,negative,Aucun acteur n'est convaincant.
+fr,1,negative,Je ne le recommande à personne.
+fr,1,negative,On ne rit pas beaucoup.
+fr,1,positive,"Pas mal du tout, j'ai passé un bon moment."
+fr,1,positive,Je ne me suis pas ennuyé une seconde.
+fr,1,positive,Vous ne regretterez pas votre soirée.
+fr,1,positive,Il n'y a pas un seul moment faible.
+fr,1,positive,Je ne voulais pas que ça se termine.
+fr,1,positive,"Ce n'est pas un film ennuyeux, bien au contraire."
+fr,0,positive,Une histoire tendre et des acteurs formidables.
+fr,0,positive,La fin m'a donné des frissons.
+fr,0,positive,J'ai ri du début à la fin.
+fr,0,positive,De superbes images et un scénario malin.
+fr,0,negative,C'est décevant.
+fr,0,negative,Deux heures perdues.
+fr,0,negative,Des dialogues plats et un montage paresseux.
+fr,0,negative,Je me suis endormi avant la fin.

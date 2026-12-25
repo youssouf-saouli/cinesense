@@ -1,0 +1,4 @@
+# Optional: real NLP model (large download, local use only)
+-r ../requirements.txt
+transformers
+torch
