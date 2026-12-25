@@ -26,9 +26,9 @@ export default function ReviewForm({ movieId, onSuccess }) {
     setLoading(true)
     try {
       try { await createRating({ movie_id: movieId, score: Number(score) }) } catch { /* already rated: keep going */ }
-      await createReview({ movie_id: movieId, content: content.trim() })
+      const { data } = await createReview({ movie_id: movieId, content: content.trim() })
       setSuccess(true); setContent('')
-      onSuccess?.()
+      onSuccess?.(data)
     } catch (err) { setError(err.message) } finally { setLoading(false) }
   }
 

@@ -19,7 +19,7 @@ The demo already contains 12 movies with ratings and reviews. Anything visitors 
 - Sentiment analysis of reviews (positive / neutral / negative) with a chart per movie
 - Personalized recommendations and top-rated movies
 - Passwordless JWT login (username only, demo-friendly: it shows who acts, it does not prove who you are)
-- Input validation against XSS / injection, 74 pytest tests, including every write route tried as nobody and as another user
+- Input validation against XSS / injection, 75 pytest tests, including every write route tried as nobody and as another user
 - Demo data seeded automatically on first start
 
 ## Tech stack

@@ -146,3 +146,16 @@ def test_key_made_by_the_build_is_used_online(tmp_path, monkeypatch):
         application.jwt_secret(local=True)
     (tmp_path / 'build_secret.txt').write_text('k' * 64)
     assert application.jwt_secret(local=False) == 'k' * 64
+
+
+def test_another_copy_of_the_server_accepts_the_visitor(client, monkeypatch):
+    """On Vercel each copy has its own database: a signed token must work on all of them."""
+    import jwt
+    token = jwt.encode({'user_id': 999, 'username': 'traveller', 'role': 'user'}, client.application.config['JWT_SECRET_KEY'], algorithm='HS256')
+    headers = {'Authorization': f'Bearer {token}'}
+    assert client.get('/auth/me', headers=headers).status_code == 401
+    monkeypatch.setenv('VERCEL', '1')
+    me = client.get('/auth/me', headers=headers)
+    assert me.status_code == 200 and 'traveller' in me.get_data(as_text=True)
+    forged = jwt.encode({'user_id': 999, 'username': 'traveller'}, 'x' * 40, algorithm='HS256')
+    assert client.get('/auth/me', headers={'Authorization': f'Bearer {forged}'}).status_code == 401

@@ -19,7 +19,7 @@ La démo contient déjà 12 films avec des notes et des avis. Ce que les visiteu
 - Analyse de sentiment des avis (positif / neutre / négatif) avec graphique par film
 - Recommandations personnalisées et films les mieux notés
 - Connexion JWT sans mot de passe (pseudo uniquement, pour la démo : elle dit qui agit, elle ne prouve pas qui vous êtes)
-- Validation des entrées (XSS / injection), 74 tests pytest, dont chaque route d'écriture essayée par un inconnu et par un autre utilisateur
+- Validation des entrées (XSS / injection), 75 tests pytest, dont chaque route d'écriture essayée par un inconnu et par un autre utilisateur
 
 ## Stack technique
 Python 3, Flask, Flask-SQLAlchemy, SQLite, PyJWT, React 18, Vite, React Router, pytest. Optionnel : HuggingFace Transformers (DistilBERT).

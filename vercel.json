@@ -1,4 +1,5 @@
 {
+  "framework": null,
   "buildCommand": "node -e \"require('fs').writeFileSync('backend/build_secret.txt',require('crypto').randomBytes(32).toString('hex'))\" && cd frontend && npm install && npm run build",
   "outputDirectory": "frontend/dist",
   "functions": {

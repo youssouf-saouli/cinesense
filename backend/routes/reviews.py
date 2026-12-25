@@ -12,6 +12,16 @@ REPORT_THRESHOLD = 5  # Auto-hide review after this many reports
 reviews_bp = Blueprint('reviews', __name__)
 
 
+def with_sentiment(review):
+    """The review and the mood the model reads in it."""
+    try:
+        from routes.sentiment import sentiment_pipeline
+        label = sentiment_pipeline(review.content[:512])[0]["label"].lower()
+    except Exception:
+        label = "neutral"
+    return {**review.to_dict(), "sentiment": label if label in ("positive", "negative") else "neutral"}
+
+
 @reviews_bp.get('/reviews/<int:movie_id>')
 def get_reviews(movie_id):
     """List all non-hidden reviews for a movie, with sentiment analysis."""
@@ -31,23 +41,8 @@ def get_reviews(movie_id):
         sentiments = {"positive": 0, "neutral": 0, "negative": 0}
         reviews_data = []
         for r in reviews:
-            review_dict = r.to_dict()
-            try:
-                from routes.sentiment import sentiment_pipeline
-                result = sentiment_pipeline(r.content[:512])[0]
-                label = result["label"].lower()
-                if label == "positive":
-                    review_dict["sentiment"] = "positive"
-                    sentiments["positive"] += 1
-                elif label == "negative":
-                    review_dict["sentiment"] = "negative"
-                    sentiments["negative"] += 1
-                else:
-                    review_dict["sentiment"] = "neutral"
-                    sentiments["neutral"] += 1
-            except Exception:
-                review_dict["sentiment"] = "neutral"
-                sentiments["neutral"] += 1
+            review_dict = with_sentiment(r)
+            sentiments[review_dict["sentiment"]] += 1
             reviews_data.append(review_dict)
 
         return {
@@ -96,7 +91,7 @@ def create_review():
         db.session.add(review)
         db.session.commit()
 
-        return {"success": True, "data": review.to_dict()}, 201
+        return {"success": True, "data": with_sentiment(review)}, 201
     except Exception as e:
         db.session.rollback()
         return {"success": False, "error": str(e), "code": "INTERNAL_ERROR"}, 500

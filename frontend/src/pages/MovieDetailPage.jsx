@@ -18,18 +18,25 @@ export default function MovieDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (mine) => {
     setError(null)
     try {
       const [m, r] = await Promise.all([fetchMovie(id), fetchMovieReviews(id)])
       setMovie(m.data ?? m)
-      setReviews(r.data ?? r)
-      if (r.sentiments) setSentiments(r.sentiments)
+      const list = r.data ?? r
+      const counts = { ...r.sentiments }
+      // The answer can come from another copy of the server that has not seen this review yet.
+      if (mine && !list.some((x) => x.content === mine.content)) {
+        list.unshift({ ...mine, id: `mine-${mine.id}` })
+        counts[mine.sentiment] = (counts[mine.sentiment] || 0) + 1
+      }
+      setReviews(list)
+      if (r.sentiments) setSentiments(counts)
     } catch (e) { setError(e.message) } finally { setLoading(false) }
   }, [id])
 
   useEffect(() => { setLoading(true); load() }, [load])
-  const reload = useCallback(() => { loadMood(Number(id), true); load() }, [id, load])
+  const reload = useCallback((mine) => { loadMood(Number(id), true); load(mine) }, [id, load])
 
   if (loading) return <div className="container"><div className="skeleton tall" /></div>
   if (error) return <div className="container"><div className="alert alert-error" role="alert">{error}</div></div>

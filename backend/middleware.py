@@ -1,10 +1,31 @@
 # -*- coding: utf-8 -*-
 """JWT authentication middleware."""
 
+import os
+
 import jwt
 from functools import wraps
 from flask import request, g, current_app
 from models import db, User
+
+
+def _user_from(payload):
+    """The user of a signed token, or None."""
+    user = db.session.get(User, payload['user_id'])
+    # The demo database is rebuilt now and then: the same number can become someone else.
+    if user and user.username == payload.get('username'):
+        return user
+    if not os.environ.get('VERCEL') or not payload.get('username'):
+        return None
+    # Vercel can run several copies of the server, each with its own temporary database.
+    # The token is signed by us, so a copy that has not met this visitor yet adds them.
+    name = payload['username']
+    user = User.query.filter_by(username=name).first()
+    if not user:
+        user = User(username=name, email=f"{name.lower().replace(' ', '_')}@films.local")
+        db.session.add(user)
+        db.session.commit()
+    return user
 
 
 def token_required(f):
@@ -25,9 +46,8 @@ def token_required(f):
                 current_app.config['JWT_SECRET_KEY'],
                 algorithms=['HS256']
             )
-            user = db.session.get(User, payload['user_id'])
-            # the demo database is rebuilt now and then: the same number can become someone else
-            if not user or user.username != payload.get('username'):
+            user = _user_from(payload)
+            if not user:
                 return {
                     "success": False,
                     "error": "Utilisateur introuvable",
@@ -81,8 +101,8 @@ def token_optional(f):
                     current_app.config['JWT_SECRET_KEY'],
                     algorithms=['HS256']
                 )
-                user = db.session.get(User, payload['user_id'])
-                if user and user.username == payload.get('username'):
+                user = _user_from(payload)
+                if user:
                     g.current_user = user
             except (jwt.ExpiredSignatureError, jwt.InvalidTokenError):
                 pass  # Silently ignore bad tokens on optional routes
