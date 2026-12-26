@@ -8,7 +8,7 @@
 
 **[Ouvrir le site](https://cinesense-reviews.vercel.app)**, sans inscription : tapez un pseudo (ex. `demo`) en haut à droite puis cliquez sur *Connexion*.
 
-La démo contient déjà 12 films avec des notes et des avis. Ce que les visiteurs ajoutent est temporaire : la démo revient automatiquement à son état d'origine et reste donc toujours propre.
+La démo contient déjà 10 films, un par genre, avec des notes et des avis. Ce que les visiteurs ajoutent est temporaire : la démo revient automatiquement à son état d'origine et reste donc toujours propre.
 
 ![Capture d'écran](docs/screenshots/home-desktop-fr-dark.png)
 
@@ -55,7 +55,7 @@ La liste complète des routes de l'API est dans le [README anglais](README.md#ap
 
 ## Affiches & crédits
 
-Le catalogue de démo contient 12 vrais films. Les affiches ne sont **pas stockées dans ce dépôt** : chaque film garde seulement son `poster_path` TMDB et le navigateur charge l'image directement depuis le CDN de TMDB (`https://image.tmdb.org/t/p/<taille><poster_path>`) avec un `srcset` responsive (w185–w780), un chargement différé et un visuel de remplacement généré. Aucune clé d'API n'est nécessaire pour les afficher.
+Le catalogue de démo contient 10 vrais films. Les affiches ne sont **pas stockées dans ce dépôt** : chaque film garde seulement son `poster_path` TMDB et le navigateur charge l'image directement depuis le CDN de TMDB (`https://image.tmdb.org/t/p/<taille><poster_path>`) avec un `srcset` responsive (w185–w780), un chargement différé et un visuel de remplacement généré. Aucune clé d'API n'est nécessaire pour les afficher.
 
 Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB. Les affiches sont © leurs studios/distributeurs respectifs et sont affichées à titre illustratif et non commercial. Les synopsis sont des résumés originaux rédigés pour ce projet.
 

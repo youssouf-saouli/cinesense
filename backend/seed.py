@@ -8,6 +8,7 @@ Synopses are original short summaries written for this project.
 
 from models import db, User, Movie, Rating, Review
 
+# One film for each genre shown on the site.
 # (title, genre, year, director, poster_path, synopsis EN, synopsis FR)
 MOVIES = [
     ("Inception", "Science-Fiction", 2010, "Christopher Nolan", "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
@@ -22,30 +23,24 @@ MOVIES = [
     ("The Dark Knight", "Action", 2008, "Christopher Nolan", "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
      "Batman, a determined district attorney and a police lieutenant face the Joker, who wants to watch Gotham burn.",
      "Batman, un procureur intègre et un lieutenant de police affrontent le Joker, bien décidé à faire sombrer Gotham."),
-    ("Pulp Fiction", "Crime", 1994, "Quentin Tarantino", "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
-     "Hitmen, a boxer and a pair of diner robbers cross paths in interlocking stories of Los Angeles crime.",
-     "Tueurs à gages, boxeur et braqueurs de diner se croisent dans des histoires entremêlées du crime à Los Angeles."),
-    ("Interstellar", "Science-Fiction", 2014, "Christopher Nolan", "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
-     "As Earth fails, a former pilot leaves his children to cross a wormhole in search of a new home for humanity.",
-     "Alors que la Terre se meurt, un ancien pilote quitte ses enfants pour traverser un trou de ver en quête d'un nouveau foyer."),
     ("Parasite", "Thriller", 2019, "Bong Joon-ho", "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
      "A poor family cons its way, one job at a time, into the household of a wealthy Seoul family.",
      "Une famille pauvre s'infiltre, emploi après emploi, dans la maison d'une riche famille de Séoul."),
     ("Amélie", "Comedy", 2001, "Jean-Pierre Jeunet", "/nSxDa3M9aMvGVLoItzWTepQ5h5d.jpg",
      "A shy Montmartre waitress secretly arranges small joys for the people around her, while avoiding her own.",
      "Une serveuse timide de Montmartre orchestre en secret le bonheur des autres, en oubliant le sien."),
-    ("The Matrix", "Science-Fiction", 1999, "Lana & Lilly Wachowski", "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
-     "A hacker learns that his everyday world is a simulation and joins the rebels fighting the machines behind it.",
-     "Un hacker découvre que son quotidien est une simulation et rejoint les rebelles qui combattent les machines."),
-    ("Your Name.", "Animation", 2016, "Makoto Shinkai", "/vfJFJPepRKapMd5G2ro7klIRysq.jpg",
-     "A Tokyo boy and a country girl start waking up in each other's bodies, and a comet links their fates.",
-     "Un lycéen de Tokyo et une jeune fille de la campagne se réveillent dans le corps de l'autre, liés par une comète."),
-    ("The Intouchables", "Comedy", 2011, "Olivier Nakache & Éric Toledano", "/1QU7HKgsQbGpzsJbJK4pAVQV9F5.jpg",
-     "A wealthy paralysed aristocrat hires a young man from the suburbs as his carer, and a deep friendship begins.",
-     "Un riche aristocrate tétraplégique engage un jeune de banlieue comme aide à domicile : naît une amitié profonde."),
     ("Whiplash", "Drama", 2014, "Damien Chazelle", "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
      "A young jazz drummer is pushed to breaking point by a ruthless conservatory instructor.",
      "Un jeune batteur de jazz est poussé à bout par un professeur de conservatoire impitoyable."),
+    ("The Shining", "Horror", 1980, "Stanley Kubrick", "/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
+     "A writer looks after an empty mountain hotel for the winter with his family, and the place starts to work on his mind.",
+     "Un écrivain garde un hôtel de montagne vide tout l'hiver avec sa famille, et le lieu s'empare peu à peu de son esprit."),
+    ("La La Land", "Romance", 2016, "Damien Chazelle", "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+     "In Los Angeles, an actress and a jazz pianist fall in love while each one chases a dream that pulls them apart.",
+     "À Los Angeles, une actrice et un pianiste de jazz tombent amoureux, chacun poursuivant un rêve qui les éloigne."),
+    ("Free Solo", "Documentary", 2018, "Elizabeth Chai Vasarhelyi & Jimmy Chin", "/v4QfYZMACODlWul9doN9RxE99ag.jpg",
+     "Climber Alex Honnold prepares to go up the 900-metre wall of El Capitan alone and without a rope.",
+     "Le grimpeur Alex Honnold se prépare à gravir seul et sans corde les 900 mètres de la paroi d'El Capitan."),
 ]
 
 # (movie index, review) — each review refers to its own film
@@ -55,14 +50,12 @@ REVIEWS = [
     (1, "A true masterpiece, the best crime movie ever made."),
     (2, "Beautiful and touching, Miyazaki at his best, perfect for all ages."),
     (3, "Heath Ledger's Joker is incredible. Fantastic movie."),
-    (4, "Sharp dialogue and unforgettable scenes, I loved the structure."),
-    (5, "Too long and slow in the middle, a little boring despite the visuals."),
-    (6, "Stunning and smart, the twist is brilliant. Highly recommend."),
-    (7, "Charming and poetic, Paris has never looked so lovely."),
-    (8, "Still mind-blowing today, the action scenes are great."),
-    (9, "Gorgeous animation and a moving story, I cried at the end."),
-    (10, "Funny and warm, a wonderful friendship story."),
-    (11, "Intense and stressful, the final drum solo is amazing."),
+    (4, "Stunning and smart, the twist is brilliant. Highly recommend."),
+    (5, "Charming and poetic, Paris has never looked so lovely."),
+    (6, "Intense and stressful, the final drum solo is amazing."),
+    (7, "Too long and slow at the start, a little boring despite the great hotel."),
+    (8, "Lovely songs and colours, the ending is beautiful and sad."),
+    (9, "Incredible courage, I was scared the whole time and I loved it."),
 ]
 
 

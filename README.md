@@ -8,7 +8,7 @@
 
 **[Open the site](https://cinesense-reviews.vercel.app)**, no signup: type any username (e.g. `demo`) in the top bar and click *Log in*.
 
-The demo already contains 12 movies with ratings and reviews. Anything visitors add is temporary: the demo returns to its original state automatically, so it always stays clean.
+The demo already contains 10 movies, one per genre, with ratings and reviews. Anything visitors add is temporary: the demo returns to its original state automatically, so it always stays clean.
 
 ![Screenshot](docs/screenshots/home-desktop-en-dark.png)
 
@@ -108,7 +108,7 @@ All routes are served under `/api` in the browser (e.g. `/api/movies`).
 
 ## Movie posters & credits
 
-The demo catalogue uses 12 real films. Posters are **not stored in this repository**: each movie keeps only its TMDB `poster_path`, and the browser loads the image directly from TMDB's CDN (`https://image.tmdb.org/t/p/<size><poster_path>`) with a responsive `srcset` (w185–w780), lazy loading and a generated placeholder/fallback. No API key is needed to display them.
+The demo catalogue uses 10 real films. Posters are **not stored in this repository**: each movie keeps only its TMDB `poster_path`, and the browser loads the image directly from TMDB's CDN (`https://image.tmdb.org/t/p/<size><poster_path>`) with a responsive `srcset` (w185–w780), lazy loading and a generated placeholder/fallback. No API key is needed to display them.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. Poster artwork is © its respective studios/distributors and is shown for non-commercial, illustrative purposes only. Synopses are original summaries written for this project.
 
